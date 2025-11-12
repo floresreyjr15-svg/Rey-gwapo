@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rey M. Flores Jr.</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to bottom right, #f3fdf3, #e8f5e8);
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      color: #000000;
+      margin-top: 30px;
+    }
+    img.profile {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid #000000;
+      object-fit: cover;
+    }
+    input[type="file"] {
+      margin-top: 10px;
+    }
+    .btn {
+      background-color: #000000;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 30px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .btn:hover {
+      background-color: #000000;
+    }
+    .card {
+      background-color: white;
+      width: 85%;
+      max-width: 450px;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    .card h3 {
+      color: #000000;
+      margin-bottom: 5px;
+    }
+    .socials button {
+      background-color: #07354e;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .socials button:hover {
+      background-color: #07354e;
+    }
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Rey M. Flores Jr.</h1>
+
+  <img id="profilePic" src="profile.jpg" alt="Profile" class="profile">
+  <br>
+  
+
+  <div>
+    <button class="btn" onclick="showSection('about')">About</button>
+    <button class="btn" onclick="showSection('hobbies')">Hobbies</button>
+    <button class="btn" onclick="showSection('skills')">Skills</button>
+    <button class="btn" onclick="showSection('goals')">Goals</button>
+    <button class="btn" onclick="showSection('socials')">Socials</button>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="card">
+    <h3>Description:</h3>
+    <p>
+Hi! I’m Rey Flores, 21 years old from Brgy. Camansi, Kabankalan City, Negros Occidental. I’m the oldest among four siblings and grew up in a broken family, which taught me how to be strong and independent.
+Life hasn’t been easy, but every challenge helped me become who I am today — someone who doesn’t give up easily and keeps moving forward no matter what. I’m proud of the person I’ve become through my own effort and determination.
+</p>
+    <h3>Address:</h3>
+    <p>Barangay Camansi, Kabankalan, Negros Occidental</p>
+    <h3>Relationship Status:</h3>
+    <p>In a relationship</p>
+  </div>
+
+  <!-- HOBBIES -->
+  <div id="hobbies" class="card" style="display:none;">
+    <h3>Hobbies:</h3>
+    <ul>
+      <li>Photography</li>
+      <li>Traveling</li>
+      <li>Listening to Music</li>
+      <li>Playing Mobile Games</li>
+    </ul>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="skills" class="card" style="display:none;">
+    <h3>Skills:</h3>
+    <ul>
+      <li>Communication</li>
+      <li>Teamwork</li>
+      <li>Problem-solving</li>
+      <li>Basic Web Design</li>
+    </ul>
+  </div>
+
+  <!-- GOALS -->
+  <div id="goals" class="card" style="display:none;">
+    <h3>Goals:</h3>
+    <ul>
+      <li>Finish my studies</li>
+      <li>Build a successful career</li>
+      <li>Travel the world</li>
+      <li>taste every women in every country</li>
+    </ul>
+  </div>
+
+  <!-- SOCIALS -->
+  <div id="socials" class="card socials" style="display:none;">
+    <h3>Connect with me:</h3>
+    <button onclick="window.open('https://facebook.com','_blank')">Facebook</button>
+    <button onclick="window.open('https://instagram.com','_blank')">Instagram</button>
+  </div>
+
+  <script>
+    // Section toggle
+    function showSection(id) {
+      document.querySelectorAll('.card').forEach(c => c.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    // Load saved photo
+    const savedPhoto = localStorage.getItem('profilePhoto');
+    if (savedPhoto) {
+      document.getElementById('profilePic').src = savedPhoto;
+    }
+
+    // Save uploaded photo permanently (localStorage)
+    document.getElementById('photoUpload').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imgData = e.target.result;
+          document.getElementById('profilePic').src = imgData;
+          localStorage.setItem('profilePhoto', imgData);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+</body>
+</html>
