@@ -75,7 +75,7 @@
 <body>
   <h1>Rey M. Flores Jr.</h1>
 
-  <img id="profilePic" src="profile.jpg" alt="Profile" class="profile">
+  <img src="profile.jpg" alt="Profile" class="profile">
   <br>
   
 
@@ -152,20 +152,7 @@ Life hasn’t been easy, but every challenge helped me become who I am today —
     if (savedPhoto) {
       document.getElementById('profilePic').src = savedPhoto;
     }
-
-    // Save uploaded photo permanently (localStorage)
-    document.getElementById('photoUpload').addEventListener('change', function(event) {
-      const file = event.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const imgData = e.target.result;
-          document.getElementById('profilePic').src = imgData;
-          localStorage.setItem('profilePhoto', imgData);
-        };
-        reader.readAsDataURL(file);
-      }
-    });
   </script>
 </body>
+
 </html>
